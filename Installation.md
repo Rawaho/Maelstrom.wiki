@@ -1,8 +1,10 @@
 This guide is a quick run through on how to setup Maelstrom.
 
 ### Building
+_Note: Make sure you restore git sub modules before attempting to build._  
+
 The build process for Maelstrom is straightforward, with the solution loaded in Visual Studio you only need to restore the NuGet packages and build the solution.  
-All 3 projects are built into the same output folder `bin` in the root directory of the solution file.
+All projects are built into the same output folder `bin` in the root directory of the solution file.
 
 ### Data Extraction
 Maelstrom requires data stored in the client to run, this can be extracted manually using [FFXIV Explorer](http://ffxivexplorer.fragmenterworks.com/) (a specialised extractor will be developed in the future).  
