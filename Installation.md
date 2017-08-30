@@ -6,11 +6,6 @@ _Note: Make sure you restore git sub modules before attempting to build._
 The build process for Maelstrom is straightforward, with the solution loaded in Visual Studio you only need to restore the NuGet packages and build the solution.  
 All projects are built into the same output folder `bin` in the root directory of the solution file.
 
-### Data Extraction
-Maelstrom requires data stored in the client to run, this can be extracted manually using [FFXIV Explorer](http://ffxivexplorer.fragmenterworks.com/) (a specialised extractor will be developed in the future).  
-Once you have supplied your installation directory of FFXIV to FFXIV Explorer head to the open dialog found in the file menu and select `0a0000.win32.index`, this will be in your `...\FINAL FANTASY XIV - A Realm Reborn\game\sqpack\ffxiv` directory.  
-With the treeview populated select the exd folder and choose `Extract Raw` from the file menu, you want to save the output in your build folder of Maelstrom so that the path ends up being `...\data\exd`.
-
 ### Database
 The database layout for Maelstrom revolves around 3 separate databases, the authentication, datacentre and world.  
 The authentication database includes all account and service account information, the datacentre database includes all character information for realms in the datacentre and finally the world database includes static information shared by the world servers such as NPC spawns.  
@@ -20,7 +15,10 @@ With the base files executed you now need to execute all the SQL files found in 
 
 ### Configuration Files
 In the build folder of Maelstrom you'll find 2 JSON files, `LobbyConfig.example.json` and `WorldConfig.example.json`, copy these files and remove the `.example` extension.  
-Update the MySQL information in both these configuration files to match the 3 databases created earlier, with the database information set correctly both the lobby and world servers should start successfully.
+Update the MySQL information in both these configuration files to match the 3 databases created earlier.  
+Update the AssetPath to the root installation directory of FFXIV (folder with the `boot` and `game` folders).  
+
+With this information set correctly both the lobby and world servers should start successfully.
 
 ### Account Creation
 In order to login to the server you'll need to create an account and associated service account, this can be achieved from the lobby server console.  
